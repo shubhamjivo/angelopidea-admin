@@ -38,6 +38,8 @@ $RECYCLE.BIN/
 
 *.7z
 *.csv
+# Edition spreadsheets for npm run migrate:edition travel with the code.
+!scripts/migrate/data/editions/*.csv
 *.dat
 *.dmg
 *.gz

@@ -38,7 +38,6 @@ try {
           data: {
             title: look.dress,
             slug: look.slug,
-            wornBy: look.name,
             designer: look.designer,
             pageant: pageant?.documentId ?? null,
             dek: look.dek,

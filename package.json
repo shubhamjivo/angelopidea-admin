@@ -25,6 +25,7 @@
     "migrate:redirects": "node --env-file=.env scripts/migrate/redirects.mjs",
     "migrate:reslug": "node --env-file=.env scripts/migrate/reslug.mjs",
     "migrate:media": "node --env-file=.env scripts/migrate/sync-media.mjs",
+    "migrate:edition": "node --env-file=.env scripts/migrate/edition-entries.mjs",
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",

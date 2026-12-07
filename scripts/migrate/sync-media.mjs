@@ -3,13 +3,20 @@
 // the files that are still missing. It only reads files; it never downloads.
 //
 //   npm run migrate:media
+//   npm run migrate:media -- --refresh editions/miss-earth-2025
+//
+// --refresh <folder> measures that folder's images again even when they already have a size:
+// use it after replacing pictures in public/uploads/<folder>/ (for example re-cropped ones).
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { parseArgs } from 'node:util';
 import { loadStrapi } from './lib/app.mjs';
 
 const sharp = createRequire(import.meta.url)('sharp');
 const FILE_UID = 'plugin::upload.file';
+const { values } = parseArgs({ options: { refresh: { type: 'string' } } });
+const refresh = values.refresh?.replace(/^\/+|\/+$/g, '');
 
 const strapi = await loadStrapi();
 try {
@@ -27,7 +34,8 @@ try {
       continue;
     }
     stats.found += 1;
-    if (file.width && file.height && Number(file.size) > 0) continue;
+    const remeasure = refresh && relative.startsWith(`${refresh}/`);
+    if (!remeasure && file.width && file.height && Number(file.size) > 0) continue;
     try {
       const { width, height } = await sharp(absolute).metadata();
       const size = Math.round((fs.statSync(absolute).size / 1024) * 100) / 100;

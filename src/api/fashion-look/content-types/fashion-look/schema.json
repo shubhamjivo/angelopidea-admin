@@ -21,10 +21,6 @@
       "targetField": "title",
       "required": true
     },
-    "wornBy": {
-      "type": "string",
-      "required": true
-    },
     "designer": {
       "type": "string"
     },
