@@ -5,8 +5,12 @@
 //   npm run migrate:media
 //   npm run migrate:media -- --refresh editions/miss-earth-2025
 //
-// --refresh <folder> measures that folder's images again even when they already have a size:
-// use it after replacing pictures in public/uploads/<folder>/ (for example re-cropped ones).
+//   npm run migrate:media -- --folder editions/miss-earth-2025
+//
+// --folder <folder> only looks at the images in public/uploads/<folder>/: much faster than
+// going through the whole Media Library after importing one folder.
+// --refresh <folder> does the same and measures them again even when they already have a size:
+// use it after replacing pictures in that folder (for example re-cropped ones).
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -15,13 +19,17 @@ import { loadStrapi } from './lib/app.mjs';
 
 const sharp = createRequire(import.meta.url)('sharp');
 const FILE_UID = 'plugin::upload.file';
-const { values } = parseArgs({ options: { refresh: { type: 'string' } } });
-const refresh = values.refresh?.replace(/^\/+|\/+$/g, '');
+const { values } = parseArgs({ options: { refresh: { type: 'string' }, folder: { type: 'string' } } });
+const tidy = (folder) => folder?.replace(/^\/+|\/+$/g, '');
+const refresh = tidy(values.refresh);
+const folder = refresh ?? tidy(values.folder);
 
 const strapi = await loadStrapi();
 try {
   const uploads = path.join(strapi.dirs.static.public, 'uploads');
-  const files = await strapi.db.query(FILE_UID).findMany({ where: { provider: 'local' } });
+  const files = await strapi.db.query(FILE_UID).findMany({
+    where: { provider: 'local', ...(folder ? { hash: { $startsWith: `${folder}/` } } : {}) },
+  });
   const stats = { registered: files.length, found: 0, updated: 0, missing: 0, unreadable: 0 };
   const missing = [];
 

@@ -4,6 +4,9 @@
 //   npm run migrate:edition -- miss-earth-2025 --dry-run
 //   npm run migrate:edition -- miss-earth-2025
 //
+// The Status column is a result (Winner, 1st Runner-Up, Top 20, a special award); leave it empty
+// for a roster that has none yet.
+//
 // The data and the pictures travel separately:
 //   data      scripts/migrate/data/editions/<edition>.csv       (in git: arrives with `git pull`)
 //   pictures  public/uploads/editions/<edition>/<file>.jpg       (git-ignored: copied to the server by hand)
@@ -45,6 +48,12 @@ const COUNTRY_ALIASES = {
   'democratic republic of the congo': ['dr congo'],
   turkey: ['turkiye'],
   turkiye: ['turkey'],
+  'cabo verde': ['cape verde'],
+  'north macedonia': ['macedonia'],
+  'northern marianas': ['northern mariana islands'],
+  reunion: ['reunion island'],
+  'slovak republic': ['slovakia'],
+  'us virgin islands': ['united states virgin islands'],
 };
 
 const { values, positionals } = parseArgs({
@@ -156,17 +165,23 @@ async function findOrCreateEdition(pageant) {
  * a portrait or an age when she had none.
  */
 async function findOrCreateContestant({ name, country, portrait, age, slugs }) {
-  const [found] = await strapi.documents(UID.contestant).findMany({
-    filters: { name: { $eqi: name }, ...(country ? { country: { documentId: country.documentId } } : {}) },
-    populate: { portrait: true },
-    status: 'draft',
-    limit: 1,
-  });
+  const lookup = (countryFilter) =>
+    strapi.documents(UID.contestant).findMany({
+      filters: { name: { $eqi: name }, ...countryFilter },
+      populate: { portrait: true, country: true },
+      status: 'draft',
+      limit: 1,
+    });
+  // Same name and country; failing that, same name filed without a country (an earlier run that
+  // did not recognise the country's spelling), which then gains the country.
+  let [found] = await lookup(country ? { country: { documentId: country.documentId } } : {});
+  if (!found && country) [found] = await lookup({ country: { id: { $null: true } } });
   if (found) {
     stats.contestantsReused += 1;
     const missing = {
       ...(!found.portrait && portrait ? { portrait: portrait.id } : {}),
       ...(found.age == null && age ? { age } : {}),
+      ...(!found.country && country ? { country: country.documentId } : {}),
     };
     if (!dryRun && Object.keys(missing).length) {
       await strapi.documents(UID.contestant).update({ documentId: found.documentId, data: missing });
