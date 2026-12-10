@@ -158,5 +158,41 @@
     "image": "/images/instagram/mw-reel-court.jpg",
     "video": "/videos/instagram/court.mp4",
     "href": "https://www.instagram.com/reel/Dc8thZpTdCI/"
+  },
+  {
+    "group": "youtubeExclusive",
+    "order": 1,
+    "title": "Miss World Finland 2026 Kiia Huutoniemi Gets Candid",
+    "guest": "Kiia Huutoniemi · Miss World Finland 2026",
+    "date": "8 December 2026",
+    "short": false,
+    "href": "https://www.youtube.com/watch?v=BG25gvLBr1Q"
+  },
+  {
+    "group": "youtubeExclusive",
+    "order": 2,
+    "title": "Getting to Know Sandra Alvarado",
+    "guest": "Sandra Alvarado · Miss World Ecuador 2024",
+    "date": "30 November 2026",
+    "short": false,
+    "href": "https://www.youtube.com/watch?v=HPBDlnUyJ1M"
+  },
+  {
+    "group": "rapidFire",
+    "order": 1,
+    "title": "Rapid Fire Questions with Clarisse Achard",
+    "guest": "Clarisse Achard · Miss International Hong Kong 2026",
+    "date": "23 November 2026",
+    "short": true,
+    "href": "https://www.youtube.com/shorts/Xjp3kEYEOYY"
+  },
+  {
+    "group": "whatsInMyBag",
+    "order": 1,
+    "title": "Inside the Bag of Miss Universe Guatemala 2026",
+    "guest": "Miss Universe Guatemala 2026",
+    "date": "9 December 2026",
+    "short": true,
+    "href": "https://www.youtube.com/shorts/5PAOhl9x3_E"
   }
 ]

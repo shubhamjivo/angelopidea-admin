@@ -5,7 +5,7 @@
     "singularName": "exclusive-video",
     "pluralName": "exclusive-videos",
     "displayName": "Angelopedia Exclusive",
-    "description": "A video in the Angelopedia Exclusive section: an exclusive interview, another interview or a final video."
+    "description": "A video in the Angelopedia Exclusive section: an exclusive interview, another interview or a final video (homepage), or a /videos series video (Angelopedia Exclusive, Rapid Fire, What's in My Bag) whose link is its YouTube address."
   },
   "options": {
     "draftAndPublish": true
@@ -18,11 +18,21 @@
     },
     "group": {
       "type": "enumeration",
-      "enum": ["exclusiveInterview", "otherInterview", "finalVideo"],
+      "enum": [
+        "exclusiveInterview",
+        "otherInterview",
+        "finalVideo",
+        "youtubeExclusive",
+        "rapidFire",
+        "whatsInMyBag"
+      ],
       "required": true,
       "default": "exclusiveInterview"
     },
     "kicker": {
+      "type": "string"
+    },
+    "guest": {
       "type": "string"
     },
     "dateLabel": {
@@ -31,16 +41,24 @@
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "videoFile": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["videos"]
+      "allowedTypes": [
+        "videos"
+      ]
     },
     "link": {
       "type": "string",
       "required": true
+    },
+    "short": {
+      "type": "boolean",
+      "default": false
     },
     "order": {
       "type": "integer"

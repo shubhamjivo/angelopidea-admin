@@ -1,5 +1,6 @@
 // Angelopedia Exclusive: files the videos that were built into the site
-// (data/exclusive-videos.json) as CMS entries. Their pictures and clips are the site's own
+// (data/exclusive-videos.json) as CMS entries: the homepage's reels and the /videos page's
+// YouTube series. Their pictures and clips are the site's own
 // files, copied to public/uploads/exclusive/. An entry that already exists (same link) is
 // left alone, so editors' changes survive a re-run.
 //
@@ -39,6 +40,8 @@ try {
             title: video.title,
             group: video.group,
             kicker: video.kicker,
+            guest: video.guest ?? null,
+            short: video.short ?? false,
             dateLabel: video.date,
             image: image?.id ?? null,
             videoFile: clip?.id ?? null,
