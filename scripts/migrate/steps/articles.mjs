@@ -9,7 +9,7 @@ const SECTIONS = {
   featured: 'featured',
   opinion: 'opinions',
   specials: 'specials',
-  interview: 'interviews',
+  interview: 'beauty-talks',
 };
 
 /** Legacy image folders, keyed lower-case because old markup is inconsistent about case. */

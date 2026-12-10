@@ -5,7 +5,7 @@
     "singularName": "article",
     "pluralName": "articles",
     "displayName": "Article",
-    "description": "News, features, opinions, specials and interviews."
+    "description": "News, features, opinions, specials and Beauty Talks."
   },
   "options": {
     "draftAndPublish": true
@@ -28,7 +28,7 @@
         "featured",
         "opinions",
         "specials",
-        "interviews"
+        "beauty-talks"
       ],
       "default": "news",
       "required": true
