@@ -54,6 +54,8 @@ const COUNTRY_ALIASES = {
   reunion: ['reunion island'],
   'slovak republic': ['slovakia'],
   'us virgin islands': ['united states virgin islands'],
+  'u s virgin islands': ['united states virgin islands'],
+  'the bahamas': ['bahamas'],
 };
 
 const { values, positionals } = parseArgs({
@@ -122,7 +124,7 @@ try {
           representing: country?.documentId ?? null,
           portrait: portrait?.id ?? null,
           order: index + 1,
-          ...(status ? { placement: placementOf(status), placementLabel: status } : {}),
+          ...(status ? { placement: placementOf(status, edition.name), placementLabel: status } : {}),
         },
       });
     } catch (error) {
@@ -223,11 +225,19 @@ async function saveEntry({ edition, contestant, data }) {
   }
 }
 
-/** Same grouping as the pageant migration: Winner, runners-up, Top N, anything else a special award. */
-function placementOf(label) {
-  if (/^winner$/i.test(label)) return 'winner';
+/**
+ * Same grouping as the pageant migration: Winner, runners-up, Top N, anything else a special award.
+ * The label is kept as the sheet writes it; only the group is read from it. A sheet may name the
+ * winner by the title ("Miss Universe 2024", "Miss Universe 2024 (Winner)"), combine notes
+ * ("Debut, Top 30", "3rd Runner-Up, Best National Costume"), or note no placement at all
+ * ("Unplaced", "Debut", "Withdrew before arrival").
+ */
+function placementOf(label, title) {
+  const plainLabel = label.trim().toLowerCase();
+  if (plainLabel === 'winner' || /\(winner\)/i.test(label) || plainLabel.startsWith(title.toLowerCase())) return 'winner';
   if (/runner[\s-]*up/i.test(label)) return 'runnerUp';
-  if (/^top\s*\d+/i.test(label)) return 'finalist';
+  if (/\btop\s*\d+/i.test(label)) return 'finalist';
+  if (/^(unplaced|debut)$/i.test(plainLabel) || /withdr[ae]w/i.test(label)) return 'none';
   return 'special';
 }
 
