@@ -1,14 +1,14 @@
 import type { Core } from '@strapi/strapi';
 
 /**
- * Scheduled publishing for articles and Angel Edit (Fashion & Beauty) looks.
+ * Scheduled publishing for articles and News in Pictures (photo stories).
  *
  * An editor sets "scheduledAt" on a draft and saves it (without publishing). Once an hour, on the hour,
  * the cron task publishes every draft whose time has come and clears the schedule; on a
  * first publish it also sets "Published on" to the day it went live. Publishing by hand also clears the
  * schedule, so a later run never republishes a draft the editor has changed since.
  */
-export const SCHEDULED_TYPES = ['api::article.article', 'api::fashion-look.fashion-look'] as const;
+export const SCHEDULED_TYPES = ['api::article.article', 'api::photo-story.photo-story'] as const;
 type ScheduledType = (typeof SCHEDULED_TYPES)[number];
 
 /** "Published on" days follow the site's time zone, like the migrated dates. */

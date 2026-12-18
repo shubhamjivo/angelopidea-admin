@@ -2,7 +2,7 @@ import type { Modules } from '@strapi/strapi';
 import { publishDue } from '../src/scheduling';
 
 export default {
-  /** Publishes articles and Angel Edit looks whose scheduled time has passed. */
+  /** Publishes articles and photo stories whose scheduled time has passed. */
   scheduledPublish: {
     task: async ({ strapi }) => publishDue(strapi),
     options: {

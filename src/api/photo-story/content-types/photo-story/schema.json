@@ -45,6 +45,9 @@
       "type": "date",
       "required": true
     },
+    "scheduledAt": {
+      "type": "datetime"
+    },
     "pageants": {
       "type": "relation",
       "relation": "oneToMany",
