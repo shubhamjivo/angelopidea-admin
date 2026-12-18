@@ -118,6 +118,9 @@
       "type": "date",
       "required": true
     },
+    "scheduledAt": {
+      "type": "datetime"
+    },
     "needsReview": {
       "type": "boolean",
       "default": false

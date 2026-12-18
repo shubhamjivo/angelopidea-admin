@@ -37,6 +37,9 @@
     "publishedOn": {
       "type": "date"
     },
+    "scheduledAt": {
+      "type": "datetime"
+    },
     "tags": {
       "type": "relation",
       "relation": "oneToMany",
